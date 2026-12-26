@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harçlık Defteri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header>
+    <h1>Harçlık Defteri</h1>
+    <label>Ay <input type="month" id="ay"></label>
+  </header>
+
+  <main>
+    <section class="ozet" aria-live="polite">
+      <p>Bu ay harcanan</p>
+      <p class="toplam" id="toplam">0,00 ₺</p>
+      <p id="limit-yazisi"></p>
+      <div id="kategori-cubuklari"></div>
+      <button type="button" id="koc-dugmesi">Koçtan yorum al</button>
+      <div id="koc-yorumu"></div>
+    </section>
+
+    <section>
+      <h2>Harcama ekle</h2>
+      <form id="harcama-formu">
+        <label>Açıklama
+          <input id="aciklama" required minlength="2" maxlength="100"
+                 placeholder="kantin tost">
+        </label>
+        <label>Tutar (₺)
+          <input id="tutar" type="number" required min="0.01" step="0.01">
+        </label>
+        <label>Kategori <span id="tahmin-notu"></span>
+          <select id="kategori" required></select>
+        </label>
+        <label>Tarih
+          <input id="tarih" type="date" required>
+        </label>
+        <button type="submit">Kaydet</button>
+        <p id="hata" role="alert"></p>
+      </form>
+
+      <h2>Harcamalar</h2>
+      <ul id="liste"></ul>
+    </section>
+  </main>
+
+  <script src="uygulama.js"></script>
+  <script src="tahmin.js"></script>
+  <script src="koc.js"></script>
+</body>
+</html>
